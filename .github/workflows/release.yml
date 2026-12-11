@@ -46,7 +46,7 @@ jobs:
       - name: Build sdist and wheel
         run: |
           python -m pip install build
-          GUIRO_RELEASE=1 python -m build
+          GUIRO_CHECKSUMS="$PWD/checksums.json" GUIRO_RELEASE=1 python -m build
           ls -l dist
 
       - name: The wheel carries the table and installs

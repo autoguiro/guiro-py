@@ -86,7 +86,7 @@ jobs:
           version="$(tr -d '[:space:]' < GUIRO_VERSION)"
           curl -fsSL -o checksums.json "https://github.com/autoguiro/guiro/releases/download/v${version}/checksums.json"
           python -m pip install build
-          GUIRO_RELEASE=1 python -m build
+          GUIRO_CHECKSUMS="$PWD/checksums.json" GUIRO_RELEASE=1 python -m build
       - uses: actions/upload-artifact@v5
         with:
           name: dist
