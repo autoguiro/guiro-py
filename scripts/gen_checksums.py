@@ -84,7 +84,9 @@ def render(version: str, sums: Dict[str, str]) -> str:
 def generate(checksums: Path, root: Path = ROOT) -> Path:
     version = (root / "GUIRO_VERSION").read_text(encoding="utf-8").strip()
     target = root / "guiro" / "_checksums.py"
-    target.write_text(render(version, table(checksums, version)), encoding="utf-8", newline="\n")
+    # Path.write_text has no newline= before Python 3.10.
+    with target.open("w", encoding="utf-8", newline="\n") as out:
+        out.write(render(version, table(checksums, version)))
     return target
 
 

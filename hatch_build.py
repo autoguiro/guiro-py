@@ -16,7 +16,8 @@ from typing import Any, Dict
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 
-class ChecksumsHook(BuildHookInterface):  # type: ignore[type-arg]
+# hatchling is typed when installed (type-arg), Any when it is not (misc).
+class ChecksumsHook(BuildHookInterface):  # type: ignore[misc, type-arg, unused-ignore]
     PLUGIN_NAME = "custom"
 
     def initialize(self, version: str, build_data: Dict[str, Any]) -> None:
