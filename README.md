@@ -4,6 +4,16 @@ Read and drive any desktop GUI from Python tests. This package is a thin
 client of [guiro](https://github.com/autoguiro/guiro)'s local HTTP API
 (`guiro serve`); it has no runtime dependencies.
 
+## Install
+
+```
+pip install guiro          # or: uv add --dev guiro / poetry add --group dev guiro
+```
+
+The package has no binary inside: on first use it finds guiro (`GUIRO_BIN`,
+`PATH`, the cache) or downloads the release of the same version and checks
+its sha256 against the table built into the package.
+
 ```python
 def test_view_opens_protection_center(guiro_app):
     app = guiro_app("kesl-gui", probe="auto")

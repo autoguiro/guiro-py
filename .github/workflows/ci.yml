@@ -1,7 +1,7 @@
 # Tests against the guiro release named in GUIRO_VERSION (contracts.md §11.5):
 # the binary and the conformance suite come from that release, never from
-# guiro's sources. Until that release exists (guiro batch 15) this workflow
-# cannot pass; locally use GUIRO_BIN and GUIRO_CONFORMANCE (README).
+# guiro's sources. Locally use GUIRO_BIN and GUIRO_CONFORMANCE (README).
+# Publishing to PyPI is release.yml, on a tag vX.Y.Z.
 name: ci
 
 on:
@@ -31,8 +31,8 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
 
@@ -42,7 +42,9 @@ jobs:
           base="https://github.com/autoguiro/guiro/releases/download/v${version}"
           curl -fsSL -o checksums.json "${base}/checksums.json"
           curl -fsSL -o "${RUNNER_TEMP}/conformance.tar.gz" "${base}/guiro-conformance-${version}.tar.gz"
+          tar -C "${RUNNER_TEMP}" -xzf "${RUNNER_TEMP}/conformance.tar.gz"
           echo "GUIRO_CONFORMANCE=${RUNNER_TEMP}/conformance.tar.gz" >> "$GITHUB_ENV"
+          echo "GUIRO_FIXTURE_FILE=${RUNNER_TEMP}/guiro-conformance-${version}/fixtures/sample-app.json" >> "$GITHUB_ENV"
 
       - name: Install (embeds the release's sha256 table)
         run: |
@@ -58,6 +60,11 @@ jobs:
       - name: pytest
         run: python -m pytest -q
 
+      # The examples a user copies: the pytest plugin against the recorded
+      # sample application, no desktop needed.
+      - name: examples
+        run: python -m pytest -q examples --guiro-fixture "$GUIRO_FIXTURE_FILE"
+
       - name: mypy and ruff
         if: matrix.python == '3.13'
         run: |
@@ -69,8 +76,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Build sdist and wheel with the release checksums
@@ -79,7 +86,7 @@ jobs:
           curl -fsSL -o checksums.json "https://github.com/autoguiro/guiro/releases/download/v${version}/checksums.json"
           python -m pip install build
           GUIRO_RELEASE=1 python -m build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist
           path: dist/
