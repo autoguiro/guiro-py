@@ -33,6 +33,37 @@ guiro:   -> /home/u/.cache/guiro/0.1.0/guiro
 guiro: 6.2 MB, sha256 ok, ready in 3.1 s
 ```
 
+## Writing a test (with or without an AI)
+
+The guide [Writing a GUI test](https://github.com/autoguiro/guiro/blob/master/docs/testing.md) is the short version of everything
+below, for an AI agent that was given only this package: explore the
+application with `guiro mcp` (`snapshot`, `selector_for`), then write the
+test with **selectors** (never `eN` refs), actions (they wait by themselves)
+and a wait for the expected state. No sleeps, no coordinates.
+
+Install with `pip install guiro`; the `guiro` fixture starts `guiro serve` (or joins a running one) and downloads guiro on first use (`GUIRO_BIN` and `GUIRO_DOWNLOAD=0` for CI without network, see Settings).
+
+```python
+def test_multiply(guiro_app):
+    app = guiro_app("gnome-calculator")
+    for key in ["1", "7", "×", "2", "3", "="]:
+        app.locator(f'button[name="{key}"]').invoke()
+    app.locator('edit[value~="391"]').wait()
+```
+
+| Error | What to change |
+|---|---|
+| `NotFound` | the selector: compare with `candidates` in the message |
+| `Ambiguous` | add `id`, a parent step or `:nth(N)` |
+| `Disabled` | wait for the state that enables the element |
+| `Timeout` | the expected state, or `timeout=` |
+| `ProtocolMismatch` | install guiro of this package's version |
+| `BinaryNotFound` | `GUIRO_BIN`, or allow the download |
+
+`examples/` holds the same two scenarios as every other guiro SDK:
+gnome-calculator (`1 7 × 2 3 =` → `391`, accessibility) and kesl-gui
+(`View` → `Protection Center`, Qt probe).
+
 ## Without pytest
 
 ```python
