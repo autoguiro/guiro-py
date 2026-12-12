@@ -1,6 +1,15 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.2.0
+
+For guiro 0.2.0 (protocol 1). The client is unchanged; the binary it
+downloads fixes searches through WebKitGTK applications, typing through the
+Wayland portal on a layout without the characters, MCP `launch` without a
+probe, and names of table and outline rows on macOS.
+
+- `examples/test_desktop.py`: the gnome-calculator scenario next to kesl-gui.
+
+## 0.1.0
 
 First version, for guiro 0.1.0 (protocol 1).
 
@@ -11,5 +20,4 @@ First version, for guiro 0.1.0 (protocol 1).
   `python -m guiro fetch`.
 - pytest plugin: `guiro`, `guiro_app`, `--guiro-*` options, screenshot and
   tree of failed tests.
-- Passes the guiro 0.1.0 conformance suite (local release build; the
-  published release is pending).
+- Passes the guiro 0.1.0 conformance suite.

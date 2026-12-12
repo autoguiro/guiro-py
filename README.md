@@ -27,9 +27,9 @@ and stops it at the end. If no guiro binary is around, it is downloaded once
 into the cache, and every step is printed on stderr:
 
 ```
-guiro: binary not found (GUIRO_BIN, PATH, cache) — downloading 0.1.0 for linux-x86_64
-guiro: https://github.com/autoguiro/guiro/releases/download/v0.1.0/guiro-0.1.0-linux-x86_64.gz
-guiro:   -> /home/u/.cache/guiro/0.1.0/guiro
+guiro: binary not found (GUIRO_BIN, PATH, cache) — downloading 0.2.0 for linux-x86_64
+guiro: https://github.com/autoguiro/guiro/releases/download/v0.2.0/guiro-0.2.0-linux-x86_64.gz
+guiro:   -> /home/u/.cache/guiro/0.2.0/guiro
 guiro: 6.2 MB, sha256 ok, ready in 3.1 s
 ```
 

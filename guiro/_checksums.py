@@ -7,6 +7,6 @@
 
 from typing import Dict
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 SHA256: Dict[str, str] = {}
